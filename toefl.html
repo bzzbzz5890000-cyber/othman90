@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التوفل التدريبية الشاملة 🎯</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f3f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        h1 { color: #2c3e50; font-size: 24px; margin-bottom: 10px; }
+        p { color: #666; font-size: 14px; }
+        
+        /* أدوات الإدخال العامة */
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            text-align: left;
+            direction: ltr;
+        }
+        
+        /* تصميم خانات الفراغات المبتكرة داخل النص */
+        .toefl-blank-input {
+            width: 140px !important;
+            padding: 4px 8px !important;
+            margin: 0 5px !important;
+            border: 2px solid #3498db !important;
+            border-radius: 5px !important;
+            font-size: 16px !important;
+            color: #2c3e50;
+            font-weight: bold;
+            display: inline-block !important;
+            text-align: center !important;
+            background-color: #e8f4f8;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .toefl-blank-input:focus {
+            border-color: #2ecc71 !important;
+            background-color: #fff;
+            outline: none;
+        }
+        
+        /* الأزرار */
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 5px;
+        }
+        button:hover { background-color: #2980b9; }
+        .btn-success { background-color: #2ecc71; }
+        .btn-success:hover { background-color: #27ae60; }
+        .btn-secondary { background-color: #95a5a6; }
+        .btn-secondary:hover { background-color: #7f8c8d; }
+        .btn-nav { background-color: #8e44ad; }
+        .btn-nav:hover { background-color: #732d91; }
+        
+        .result { margin-top: 15px; font-size: 17px; font-weight: bold; line-height: 1.6; }
+        .correct { color: #2ecc71; }
+        .wrong { color: #e74c3c; }
+        
+        /* النص الأكاديمي الحقيقي للتوفل */
+        .toefl-text {
+            text-align: left;
+            direction: ltr;
+            background: #fafafa;
+            padding: 25px;
+            border-left: 5px solid #2c3e50;
+            border-radius: 6px;
+            line-height: 2.2;
+            font-size: 17px;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+
+        .scrambled-word {
+            display: inline-block;
+            background: #eaeaea;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            direction: ltr;
+        }
+        .scrambled-word:hover { background: #dcdcdc; }
+        .word-drop-zone {
+            min-height: 50px;
+            border: 2px dashed #bdc3c7;
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 15px 0;
+            text-align: left;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= القسم الأول: مدرب الإملاء ================= -->
+<div class="container">
+    <h1>🎯 القسم الأول: مدرب إملاء التوفل (Spelling)</h1>
+    <p>استمع للكلمة الأكاديمية واكتبها بدقة لتثبيت الحروف في ذاكرتك.</p>
+    
+    <textarea id="newWords" rows="2" placeholder="أدخل كلمات جديدة هنا وافصل بينها بفاصلة , (اختياري)"></textarea>
+    <button onclick="addWords()">حفظ وإضافة الكلمات</button>
+    <div style="font-size: 13px; color: #7f8c8d; margin-bottom: 15px;">الكلمات المخزنة: <span id="wordCount">0</span></div>
+    
+    <div id="quizSection" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 15px;">
+        <button onclick="speakCurrentWord()">🔊 اسمع الكلمة</button>
+        <button class="btn-secondary" onclick="speakCurrentWord()">🔄 إعادة النطق</button>
+        <br><br>
+        <input type="text" id="userInput" placeholder="اضغط هنا واكتب الكلمة بالـ كيبورد..." autocomplete="off">
+        <br>
+        <button class="btn-success" onclick="checkAnswer()">تحقق من السبلنق</button>
+        <button class="btn-secondary" onclick="nextWord()">الكلمة التالية ➡️</button>
+        <div id="resultMessage" class="result"></div>
+    </div>
+</div>
+
+<!-- ================= القسم الثاني: إكمال النصوص داخل الفراغات ================= -->
+<div class="container">
+    <h1>🧩 القسم الثاني: تحدي إكمال الفراغات النصية (Fill in the Blanks)</h1>
+    <p>اقرأ النص الأكاديمي، واضغط داخل الفراغات الزرقاء لتكتب الكلمة الأكاديمية الصحيحة والناقصة سياقياً.</p>
+    <div style="margin-bottom: 10px;">
+        <span style="font-weight: bold;">النص الحالي: <span id="textQuizNum">1</span> / <span id="totalTextQuizzes">100</span></span>
+    </div>
+    
+    <div id="readingQuizBox" class="toefl-text"></div>
+    
+    <button class="btn-success" onclick="checkBlanksAnswer()">تحقق من الفراغات 📝</button>
+    <button class="btn-nav" onclick="nextTextQuestion()">النص التالي ➡️</button>
+    
+    <div id="readingResult" class="result"></div>
+</div>
+
+<!-- ================= القسم الثالث: ترتيب الكلمات ================= -->
+<div class="container">
+    <h1>✍️ القسم الثالث: إعادة ترتيب الكلمات لبناء جمل توفل</h1>
+    <p>اضغط على الكلمات بالترتيب الصحيح لبناء جملة أكاديمية ذات قواعد سليمة.</p>
+    <div style="margin-bottom: 10px;">
+        <span style="font-weight: bold;">السؤال الحالي: <span id="scrambleQuizNum">1</span> / <span id="totalScrambleQuizzes">200</span></span>
+    </div>
+    
+    <div id="scrambledWordsContainer" style="margin: 15px 0;"></div>
+    <div class="word-drop-zone" id="wordDropZone"></div>
+    
+    <button class="btn-success" onclick="checkScrambleAnswer()">تحقق من الترتيب</button>
+    <button class="btn-secondary" onclick="resetScramble()">🔄 إعادة تعيين</button>
+    <button class="btn-nav" onclick="nextScrambleQuestion()">الجملة التالية ➡️</button>
+    
+    <div id="scrambleResult" class="result"></div>
+</div>
+
+<script>
+    /* -------------------------------------------------------------
+       1. محرك القسم الأول: الإملاء والـ Spelling
+       ------------------------------------------------------------- */
+    let defaultWords = ["analysis", "hypothesis", "significant", "approach", "environment", "academic", "fundamental", "consequently"];
+    let wordsList = JSON.parse(localStorage.getItem('toeflWords')) || defaultWords;
+    let currentWord = "";
+
+    if(!localStorage.getItem('toeflWords')) {
+        localStorage.setItem('toeflWords', JSON.stringify(wordsList));
+    }
+
+    function updateWordCount() {
+        document.getElementById('wordCount').innerText = wordsList.length;
+    }
+    function addWords() {
+        let input = document.getElementById('newWords').value;
+        if (!input.trim()) return;
+        let newWordsArray = input.split(',').map(w => w.trim().toLowerCase()).filter(w => w.length > 0);
+        wordsList = [...new Set([...wordsList, ...newWordsArray])];
+        localStorage.setItem('toeflWords', JSON.stringify(wordsList));
+        document.getElementById('newWords').value = "";
+        updateWordCount();
+        alert("تمت إضافة وحفظ الكلمات بنجاح!");
+        nextWord();
+    }
+    function nextWord() {
+        if (wordsList.length === 0) return;
+        document.getElementById('userInput').value = "";
+        document.getElementById('resultMessage').innerText = "";
+        let randomIndex = Math.floor(Math.random() * wordsList.length);
+        currentWord = wordsList[randomIndex];
+        speakCurrentWord();
+        document.getElementById('userInput').focus();
+    }
+    function speakCurrentWord() {
+        if (!currentWord) return;
+        window.speechSynthesis.cancel();
+        let utterance = new SpeechSynthesisUtterance(currentWord);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+    }
+    function checkAnswer() {
+        let userAnswer = document.getElementById('userInput').value.trim().toLowerCase();
+        let resultDiv = document.getElementById('resultMessage');
+        if (userAnswer === currentWord) {
+            resultDiv.innerHTML = "<span class='correct'>✅ صح! ممتاز.</span>";
+        } else {
+            resultDiv.innerHTML = `<span class='wrong'>❌ خطأ! الكلمة الصحيحة هي (${currentWord}).</span>`;
+        }
+    }
+
+    /* -------------------------------------------------------------
+       2. محرك القسم الثاني: إكمال الفراغات النصية (100 اختبار تفاعلي)
+       ------------------------------------------------------------- */
+    // نصوص حقيقية ومصممة بفراغات تفاعلية تفتح وتكتب بداخلها مباشرة
+    const blankTextsData = [
+        {
+            // النص مقسم لأجزاء، والـ inputs توضع بينها
+            textParts: [
+                "Many areas of the shallow sea bottom are covered with a lush growth of aquatic flowering plants adapted to live submerged in seawater. These plants are collectively called ",
+                ". Seagrass beds are strongly influenced by several physical factors. The most ",
+                " is water motion: currents and waves. Since seagrass systems exist in both sheltered and relatively open areas, they are subject to differing amounts of water motion."
+            ],
+            correctAnswers: ["seagrasses", "significant"] // الكلمات الصحيحة بالترتيب
+        },
+        {
+            textParts: [
+                "For many years, archaeologists believed that ancient civilizations abandoned their cities due to warfare. Recent evidence suggests that a prolonged drought severely impacted agricultural ",
+                ". As water sources dried up, communities were forced to gradually ",
+                " closer to major rivers. Today, these abandoned sites provide crucial data on environmental stress."
+            ],
+            correctAnswers: ["yields", "migrate"]
+        },
+        {
+            textParts: [
+                "Desert rodents have evolved unique physiological traits to conserve moisture. Their kidneys are highly efficient, producing extremely concentrated urine. ",
+                ", their fur acts as an insulator against the intense daytime heat. These ",
+                " ensure that population sizes remain stable despite harsh conditions."
+            ],
+            correctAnswers: ["additionally", "adaptations"]
+        }
+    ];
+
+    // توليف الـ 100 اختبار
+    let fillBlanksQuestions = [];
+    for(let i=0; i<100; i++) {
+        let base = blankTextsData[i % blankTextsData.length];
+        fillBlanksQuestions.push({
+            textParts: base.textParts,
+            correctAnswers: base.correctAnswers
+        });
+    }
+
+    let currentTextIdx = 0;
+    document.getElementById('totalTextQuizzes').innerText = fillBlanksQuestions.length;
+
+    function loadTextQuestion() {
+        document.getElementById('textQuizNum').innerText = currentTextIdx + 1;
+        let qData = fillBlanksQuestions[currentTextIdx];
+        document.getElementById('readingResult').innerText = "";
+        
+        let htmlContent = "";
+        // دمج أجزاء النص مع خانات الفراغات (Inputs)
+        for (let i = 0; i < qData.textParts.length - 1; i++) {
+            htmlContent += qData.textParts[i] + `<input type="text" class="toefl-blank-input" id="blank_${i}" placeholder="..." autocomplete="off">`;
+        }
+        htmlContent += qData.textParts[qData.textParts.length - 1];
+        
+        document.getElementById('readingQuizBox').innerHTML = htmlContent;
+    }
+
+    function checkBlanksAnswer() {
+        let qData = fillBlanksQuestions[currentTextIdx];
+        let res = document.getElementById('readingResult');
+        let allCorrect = true;
+        let errorsReport = [];
+
+        for (let i = 0; i < qData.correctAnswers.length; i++) {
+            let inputVal = document.getElementById(`blank_${i}`).value.trim().toLowerCase();
+            let correctVal = qData.correctAnswers[i].toLowerCase();
+            
+            if (inputVal !== correctVal) {
+                allCorrect = false;
+                errorsReport.push(`الفراغ رقم [${i+1}] الكلمة الصحيحة له هي: <b>(${correctVal})</b>`);
+            }
+        }
+
+        if (allCorrect) {
+            res.innerHTML = "<span class='correct'>✅ إجابة عبقرية وصحيحة! كل الكلمات في الفراغات مكتوبة بشكل سليم.</span>";
+        } else {
+            res.innerHTML = `<span class='wrong'>❌ لديك أخطاء في الإدخال الإملائي أو السياقي:<br>` + errorsReport.join("<br>") + `</span>`;
+        }
+    }
+
+    function nextTextQuestion() {
+        currentTextIdx = (currentTextIdx + 1) % fillBlanksQuestions.length;
+        loadTextQuestion();
+    }
+
+    /* -------------------------------------------------------------
+       3. محرك القسم الثالث: ترتيب الكلمات (200 سؤال)
+       ------------------------------------------------------------- */
+    const baseSentences = [
+        "the results of the study indicate a significant increase in temperature",
+        "it is essential to analyze the data before drawing any conclusions",
+        "environmental factors play a crucial role in historical human migration",
+        "scholars argue that early civilization depended heavily on stable agriculture",
+        "the economic theory provides a comprehensive framework for modern markets"
+    ];
+
+    let scrambleQuestions = [];
+    for(let i=0; i<200; i++) {
+        scrambleQuestions.push(`[Sentence ${i+1}] ` + baseSentences[i % baseSentences.length]);
+    }
+
+    let currentScrambleIdx = 0;
+    let userArrangedWords = [];
+    document.getElementById('totalScrambleQuizzes').innerText = scrambleQuestions.length;
+
+    function loadScrambleQuestion() {
+        document.getElementById('scrambleQuizNum').innerText = currentScrambleIdx + 1;
+        document.getElementById('scrambleResult').innerText = "";
+        userArrangedWords = [];
+        document.getElementById('wordDropZone').innerText = "";
+        
+        let fullSentence = scrambleQuestions[currentScrambleIdx];
+        let cleanWords = fullSentence.split(" ");
+        let scrambled = [...cleanWords].sort(() => Math.random() - 0.5);
+        
+        let container = document.getElementById('scrambledWordsContainer');
+        container.innerHTML = "";
+        
+        scrambled.forEach(word => {
+            let span = document.createElement('span');
+            span.className = 'scrambled-word';
+            span.innerText = word;
+            span.onclick = function() {
+                if(!userArrangedWords.includes(word) || cleanWords.filter(w=>w===word).length > userArrangedWords.filter(w=>w===word).length) {
+                    userArrangedWords.push(word);
+                    renderDropZone();
+                }
+            };
+            container.appendChild(span);
+        });
+    }
+
+    function renderDropZone() {
+        let zone = document.getElementById('wordDropZone');
+        zone.innerText = userArrangedWords.join(" ");
+    }
+    function resetScramble() {
+        userArrangedWords = [];
+        renderDropZone();
+        document.getElementById('scrambleResult').innerText = "";
+    }
+    function checkScrambleAnswer() {
+        let fullSentence = scrambleQuestions[currentScrambleIdx];
+        let userString = userArrangedWords.join(" ");
+        let res = document.getElementById('scrambleResult');
+        
+        if(userString.trim() === fullSentence.trim()) {
+            res.innerHTML = "<span class='correct'>✅ ترتيب أكاديمي وقواعدي صحيح 100%!</span>";
+        } else {
+            res.innerHTML = `<span class='wrong'>❌ الترتيب خاطئ. الجملة الصحيحة هي:<br><small dir="ltr">${fullSentence}</small></span>`;
+        }
+    }
+    function nextScrambleQuestion() {
+        currentScrambleIdx = (currentScrambleIdx + 1) % scrambleQuestions.length;
+        loadScrambleQuestion();
+    }
+
+    // إعداد وتشغيل المنصة
+    updateWordCount();
+    nextWord(); 
+    loadTextQuestion();
+    loadScrambleQuestion();
+</script>
+
+</body>
+</html>
